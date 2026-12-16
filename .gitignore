@@ -42,3 +42,6 @@ next-env.d.ts
 
 # interviewer-only notes — never share with candidates
 INTERVIEWER.md
+
+*storybook.log
+storybook-static

@@ -164,3 +164,39 @@
     background-size: 12px 12px;
   }
 }
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+/*
+ * Children slide up and fade in one after another, and so do the fields inside a fieldset.
+ * Set `--stagger-start` to delay the first.
+ */
+@utility stagger-rise {
+  @media (prefers-reduced-motion: no-preference) {
+    & > :not(fieldset),
+    & > fieldset > * {
+      animation: rise 600ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      animation-delay: calc(var(--stagger-start, 0ms) + var(--stagger-index, 0) * 70ms);
+    }
+    & > :nth-child(2),
+    & > fieldset > :nth-child(2) {
+      --stagger-index: 1;
+    }
+    & > :nth-child(3),
+    & > fieldset > :nth-child(3) {
+      --stagger-index: 2;
+    }
+    & > :nth-child(n + 4),
+    & > fieldset > :nth-child(n + 4) {
+      --stagger-index: 3;
+    }
+    & > fieldset ~ * {
+      --stagger-index: 4;
+    }
+  }
+}

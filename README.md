@@ -65,7 +65,7 @@ this page memorable. It's your call what that is.
 | `public/brand/`         | Brand assets                                                  |
 | `src/content/launch.ts` | Launch page copy                                              |
 | `src/lib/cn.ts`         | `cn()` class-merging helper                                   |
-| `src/components/`       | A dev-only theme toggle — the rest is yours                   |
+| `src/components/`       | Components by atomic layer, documented in Storybook           |
 
 **Tokens.** DeadKit color tokens have been added to the Tailwind config.
 Prefer the semantic utilities (`text-fg1`, `bg-bg2`, `border-separator1`,
@@ -81,6 +81,33 @@ is DeadKit Orange.
 
 **Dependencies.** [`motion`](https://motion.dev) is installed if you want it. CSS-only is
 just as welcome, and you can add any other library you'd reach for — tell us why.
+
+## Working on the components
+
+| Command                   | What it does                                                 |
+| ------------------------- | ------------------------------------------------------------ |
+| `pnpm dev`                | Runs the site at `localhost:3000`                            |
+| `pnpm storybook`          | Opens every component, its props and its docs at port `6006` |
+| `pnpm test`               | Runs each story as a browser test, with accessibility checks |
+| `pnpm typecheck` / `lint` | Checks types and code style                                  |
+
+The tests need a browser the first time: `pnpm exec playwright install chromium`.
+
+**Where things go**
+
+- `src/components/atoms` — single-purpose pieces, such as `Button` and `Field`.
+- `src/components/molecules` — small groups of atoms, such as `ContactForm`.
+- `src/components/organisms` — page sections, such as `Hero` and `SmokeStage`.
+- `src/components/<layer>/stories` — one story file per component.
+- `src/lib` — behaviour hooks (`useSmoke`, `useTheme`, `useUtm`) and the WebGL smoke.
+- `src/content` — copy. Pages pass it in, so components never hard-code it.
+
+To add a component, check Storybook for one to reuse first. Then put it in the lowest layer
+that fits, describe it with a JSDoc comment, and give it a story. Pages only arrange
+organisms.
+
+The contact form posts to `src/app/api/contact/route.ts`, which only logs what it
+receives. Connect a real inbox or CRM there before launch.
 
 ## When you're done
 

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { ThemeToggle } from '@/components/theme-toggle';
+import { ThemeToggle } from '@/components/atoms/ThemeToggle';
 
 const rawScales = ['pumpkin', 'purple', 'gray'] as const;
 const steps = [100, 200, 300, 400, 500, 600, 700, 800, 900] as const;

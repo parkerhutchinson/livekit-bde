@@ -8,10 +8,11 @@ import { cn } from '@/lib/cn';
 const ObstacleContext = createContext<RefObject<HTMLDialogElement | null> | null>(null);
 
 /**
- * Fills the space behind its children with smoke. Put a `SmokeDialog` inside it to have
- * that dialog burst through the smoke when it opens.
+ * Fills the space behind its children with a moon made of smoke. Put a `SmokeDialog` inside it to have
+ * that dialog blow the moon apart when it opens.
  *
- * Children can react to the open dialog with `group-has-[dialog[open]]/stage:*`.
+ * Put `data-smoke-copy` on the element that holds your copy, and the smoke stays thin
+ * behind its children. Children can react to the open dialog with `group-has-[dialog[open]]/stage:*`.
  */
 export function SmokeStage({ className, children, ...props }: ComponentProps<'div'>) {
   const obstacleRef = useRef<HTMLDialogElement>(null);
@@ -56,7 +57,7 @@ export function SmokeDialog({
         'starting:open:opacity-0 motion-safe:starting:open:translate-y-[100lvh] motion-safe:starting:open:scale-95',
         // The page dims slowly, so the burst of smoke is seen first.
         'backdrop:bg-bg1 backdrop:opacity-0 backdrop:transition-[opacity,display,overlay] backdrop:transition-discrete backdrop:duration-300',
-        'open:backdrop:opacity-60 open:backdrop:duration-1500 starting:open:backdrop:opacity-0',
+        'open:backdrop:opacity-35 open:backdrop:duration-1500 starting:open:backdrop:opacity-0',
         className,
       )}
       {...props}

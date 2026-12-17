@@ -5,7 +5,7 @@ import { cn } from '@/lib/cn';
 
 const variants = {
   primary: 'bg-pumpkin-500 text-black',
-  secondary: 'border',
+  secondary: 'border border-fg4',
 } as const;
 
 type ButtonOwnProps = {

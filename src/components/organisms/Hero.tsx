@@ -31,7 +31,10 @@ export function Hero({
       aria-labelledby="hero-heading"
       className={cn('flex flex-1 flex-col justify-center', className)}
     >
-      <header className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-6 py-24 transition-opacity duration-500 group-has-[dialog[open]]/stage:opacity-0 group-has-[dialog[open]]/stage:duration-200">
+      <header
+        data-smoke-copy
+        className="mx-auto flex w-full max-w-5xl flex-col items-start gap-6 px-6 py-24 transition-opacity duration-500 group-has-[dialog[open]]/stage:opacity-0 group-has-[dialog[open]]/stage:duration-200"
+      >
         <Eyebrow>{eyebrow}</Eyebrow>
         <Heading as="h1" id="hero-heading">
           {headline}

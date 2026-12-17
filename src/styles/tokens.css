@@ -113,6 +113,10 @@
   --dk-color-separator1: var(--dk-color-gray-600); /* Hairlines, dividers */
   --dk-color-separator2: var(--dk-color-gray-500); /* Secondary divider */
   --dk-color-separatorAccent: var(--dk-color-pumpkin-800);
+
+  --dk-color-smoke: var(--dk-color-pumpkin-500);
+  --dk-smoke-behind-copy: 0.3; /* Most opaque smoke that keeps copy at 4.5:1 */
+  --dk-smoke-is-ink: 0; /* 1 draws the moon's shadows, for dark smoke on a light page */
 }
 
 /* Semantic: light ---------------------------------------------------------- */
@@ -155,4 +159,8 @@
   --dk-color-separator1: var(--dk-color-gray-400);
   --dk-color-separator2: var(--dk-color-gray-500);
   --dk-color-separatorAccent: var(--dk-color-pumpkin-200);
+
+  --dk-color-smoke: var(--dk-color-black);
+  --dk-smoke-behind-copy: 0.11;
+  --dk-smoke-is-ink: 1;
 }
